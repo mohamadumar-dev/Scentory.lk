@@ -320,7 +320,6 @@ if (!process.env.NETLIFY && !process.env.VERCEL && process.env.NODE_ENV !== 'pro
     console.log(`   SCENTORY.LK Luxury Perfume Store Online!`);
     console.log(`   Customer Store: http://localhost:${PORT}`);
     console.log(`   Admin Access URL: http://localhost:${PORT}/admin`);
-    console.log(`   Admin Login: admin@scentory.lk / admin123`);
     console.log(`   SEO Sitemap: http://localhost:${PORT}/sitemap.xml`);
     console.log(`   SEO Robots: http://localhost:${PORT}/robots.txt`);
     console.log(`===============================================`);

@@ -33,9 +33,7 @@ A complete, high-end, responsive luxury fragrance e-commerce web platform design
 - **Direct WhatsApp Confirmation**: One-click button after checkout to open WhatsApp chat with the customer's Order ID and slip proof.
 
 ### 5. Full Admin Panel
-- **Secure Access**: Protected admin route and separate credentials.
-  - **Email**: `admin@scentory.lk`
-  - **Password**: `admin123`
+- **Secure Access**: Protected admin route. Configure a unique `ADMIN_EMAIL` and strong `ADMIN_PASSWORD` in your private deployment environment before initializing a new database. Never commit these values.
 - **Dashboard**:
   - Total verified revenue (LKR)
   - Total order counts
@@ -70,9 +68,7 @@ The frontend is already built into `client/dist` and served directly by the Expr
 
 ### Step 2: Access the Application
 - **Customer Storefront**: Open [http://localhost:5000](http://localhost:5000)
-- **Admin Panel**: Click **Admin Portal** in the footer, or sign in using:
-  - **Email**: `admin@scentory.lk`
-  - **Password**: `admin123`
+- **Admin Panel**: Click **Admin Portal** in the footer and sign in with the administrator credentials configured privately for your deployment.
 
 ### Step 3: Development Mode (Optional)
 If you wish to edit frontend code with Vite Hot Reload:

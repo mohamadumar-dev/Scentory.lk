@@ -27,8 +27,23 @@ const CANONICAL_BANK_DETAILS = {
 };
 
 function getInitialData() {
-  const salt = bcrypt.genSaltSync(10);
-  const adminPasswordHash = bcrypt.hashSync('admin123', salt);
+  // Create an initial administrator only when explicit credentials are configured.
+  // Never ship a known default administrator password.
+  const adminEmail = process.env.ADMIN_EMAIL;
+  const adminPassword = process.env.ADMIN_PASSWORD;
+  const initialUsers = adminEmail && adminPassword
+    ? [{
+        id: 'usr_admin',
+        name: 'Store Administrator',
+        email: adminEmail.trim().toLowerCase(),
+        password: bcrypt.hashSync(adminPassword, bcrypt.genSaltSync(12)),
+        role: 'admin',
+        phone: '',
+        address: '',
+        city: '',
+        createdAt: new Date().toISOString()
+      }]
+    : [];
 
   return {
     settings: {
@@ -78,19 +93,7 @@ function getInitialData() {
       shopDescription: 'Available in precision travel decants (10ml, 20ml) and full flacons (50ml, 100ml). All prices in Sri Lankan Rupees (LKR).',
       announcement: '✨ Free Island-wide Delivery on orders above Rs. 12,000 | Authentic Luxury Decants & Flacons'
     },
-    users: [
-      {
-        id: 'usr_admin',
-        name: 'Store Administrator',
-        email: 'admin@scentory.lk',
-        password: adminPasswordHash,
-        role: 'admin',
-        phone: '0763151311',
-        address: 'SCENTORY Flagship Studio, Ulapane',
-        city: 'Kandy',
-        createdAt: new Date().toISOString()
-      }
-    ],
+    users: initialUsers,
     products: [],
     orders: [],
     reviews: [],
@@ -215,11 +218,13 @@ class Database {
           });
         } else {
           this.data.users = getInitialData().users;
-          await this.mongoDb.collection('store_users').updateOne(
-            { _id: 'usr_admin' },
-            { $set: this.data.users[0] },
-            { upsert: true }
-          );
+          if (this.data.users.length > 0) {
+            await this.mongoDb.collection('store_users').updateOne(
+              { _id: 'usr_admin' },
+              { $set: this.data.users[0] },
+              { upsert: true }
+            );
+          }
         }
       } catch (e) {
         console.error('Sync users error:', e.message);
